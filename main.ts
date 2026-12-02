@@ -109,6 +109,7 @@ await runBars({
     const spentBySymbol = new Map<string, bigint>();
 
     const buy = (kind: string, symbol: string, notional: bigint): boolean => {
+      if (bar > 1430) return false;
       const room = state.weightRoom(symbol) - (spentBySymbol.get(symbol) ?? 0n);
       const cashRoom = state.cash - RESERVE - spent;
       const amount = minBig(notional, minBig(room, cashRoom));
